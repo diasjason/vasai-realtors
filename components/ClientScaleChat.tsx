@@ -24,11 +24,11 @@ export default function ClientScaleChat({ siteKey }: { siteKey?: string }) {
         siteKey: key,
         chat: {
           enabled: true,
-          greeting: 'Hi! How can we help with your property search in Vasai–Virar?',
+          greeting: 'Hi! Ask us anything about Vasai Realtors.',
           suggestedPrompts: [
-            'Show me properties in Vasai West',
-            'I want to buy, sell or rent a property',
-            'Help me arrange a site visit',
+            'What properties do you deal in?',
+            'What are your office hours?',
+            'How do I schedule a site visit?',
           ],
         },
       },

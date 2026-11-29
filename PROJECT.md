@@ -18,7 +18,7 @@ The homepage, six service pages, About page, property explorer, new projects, de
 
 All enquiry categories use `/api/enquiries`: validate Indian mobile, contact consent, render-time anti-bot check and honeypot; deduplicate retries by request ID; save in the website inbox before forwarding through the existing ClientScaleIQ landing-page handler contract. Category, service, location, configuration, source, campaign and additional requirements are preserved in the saved record and CRM message. Unconfirmed custom board field IDs are not invented. CRM pipeline assignment, acknowledgements and team notifications need tenant-side configuration and independent record verification.
 
-A CRM response failure is retained as retry status; admins can retry manually. Successful HTTP acceptance is labeled accepted, not verified CRM persistence. The optional Browser SDK chat widget reads the public `CLIENTSCALE_PUBLIC_SITE_KEY` Worker variable and does not submit enquiry forms; it remains inactive until ClientScale confirms the tenant key and authorized origins. No synthetic or real lead was sent to the business CRM during QA. Do not test with real customer information.
+A CRM response failure is retained as retry status; admins can retry manually. Successful HTTP acceptance is labeled accepted, not verified CRM persistence. The optional Browser SDK chat widget reads the public `CLIENTSCALE_PUBLIC_SITE_KEY` Worker variable and does not submit enquiry forms; Vasai Realtors has confirmed its public site key and registered the production and ChatGPT Sites origins; chat activates when the Worker runtime variable is configured. No synthetic or real lead was sent to the business CRM during QA. Do not test with real customer information.
 
 ## Reports and limitations
 
