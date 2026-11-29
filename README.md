@@ -55,6 +55,12 @@ Local tool usage metrics are disabled by default. Set `WRANGLER_SEND_METRICS=tru
 - `examples/d1/` contains an optional D1 example surface
 - `drizzle.config.ts` supports local migration generation when needed
 
+## Optional ClientScale chat widget
+
+The Browser SDK chat widget loads from `https://cdn.clientscaleiq.com/v1/sdk.js` only when the Worker runtime variable `CLIENTSCALE_PUBLIC_SITE_KEY` is set. The key is sent to the browser as the SDK's public `siteKey`; configure the confirmed Vasai Realtors key in the Worker runtime after the Worker project is set up; the production and ChatGPT Sites origins are already registered. The existing enquiry form continues to save in D1 and relay through the server-side `/api/landing/leads` integration. Do not attach `forms.connect` to that form, which would submit the same enquiry through two paths.
+
+For Workers previews, authorize the exact deployed preview hostname in ClientScale after deployment. Workers preview URLs use a `workers.dev` or configured custom domain; `pages.dev` is for Cloudflare Pages.
+
 ## Workspace Auth Headers
 
 Signed-in visitors receive both `oai-authenticated-user-id` and `oai-authenticated-user-email`. Private Sites require every visitor to sign in; public Sites may also have anonymous visitors, for whom neither header is present.

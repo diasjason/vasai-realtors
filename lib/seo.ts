@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { services, type Listing } from './catalog';
 
-// Keep the review origin until a separately approved production rollout.
-export const siteOrigin = 'https://vasai-realtors.clientscaleiq.chatgpt.site';
+// Canonical URLs use the approved Vasai Realtors production host. DNS and Worker routing are managed separately.
+export const siteOrigin = 'https://vasairealtors.clientscaleiq.com';
 export const businessId = `${siteOrigin}/#business`;
 export const absoluteURL = (path: string) => new URL(path, siteOrigin).href;
 export const jsonLD = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
