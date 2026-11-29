@@ -1,0 +1,6 @@
+import {database} from './server';
+import {contactConsent,mobileNumber} from './platform';
+export function customerStatements({name,phone,email='',id=crypto.randomUUID(),now=new Date().toISOString()}:{name:string;phone:string;email?:string;id?:string;now?:string}){return [database().prepare('INSERT INTO customers(id,phone,whatsapp,name,email,created_at,updated_at) VALUES(?,?,?,?,?,?,?) ON CONFLICT(phone) DO UPDATE SET name=excluded.name,email=CASE WHEN excluded.email<>\'\' THEN excluded.email ELSE customers.email END,updated_at=excluded.updated_at').bind(id,phone,phone,name,email,now,now),database().prepare('UPDATE enquiries SET customer_id=(SELECT id FROM customers WHERE phone=?) WHERE phone=? AND customer_id IS NULL').bind(phone,phone)];}
+export function consentStatement(phone:string,leadId:string|null,source:string,now:string){return database().prepare('INSERT INTO consent_records(id,customer_id,lead_id,purpose,granted,wording,source,created_at) VALUES(?,(SELECT id FROM customers WHERE phone=?),?,?,?,?,?,?)').bind(crypto.randomUUID(),phone,leadId,'enquiry_contact',1,contactConsent,source,now)}
+export async function assignedStaff(id:string){if(!id)return null;const row=await database().prepare('SELECT id,name FROM staff WHERE id=? AND active=1').bind(id).first();if(row)return row;return null;}
+export const crmPhone=mobileNumber;

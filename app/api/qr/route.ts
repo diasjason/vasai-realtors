@@ -1,0 +1,7 @@
+import QRCode from 'qrcode';
+import {database} from '../../../lib/server';
+import {publicInventoryWhere} from '../../../lib/platform';
+export async function GET(request:Request){try{const url=new URL(request.url),propertyId=url.searchParams.get('propertyId');let path='/contact-card',entityId='business';if(propertyId){const row=await database().prepare(`SELECT * FROM inventory WHERE id=? AND ${publicInventoryWhere}`).bind(propertyId).first() as any;if(!row)return new Response('Property unavailable',{status:404});path=(row.kind==='project'?'/projects/':'/properties/')+row.slug;entityId=row.id;}
+ await database().prepare('INSERT INTO qr_records(id,entity_id,path,created_at) VALUES(?,?,?,?) ON CONFLICT(entity_id) DO UPDATE SET path=excluded.path').bind(crypto.randomUUID(),entityId,path,new Date().toISOString()).run();const row=await database().prepare('SELECT id FROM qr_records WHERE entity_id=?').bind(entityId).first() as any;
+ const svg=await QRCode.toString(url.origin+'/q/'+row.id,{type:'svg',errorCorrectionLevel:'M',margin:4,width:600,color:{dark:'#151813',light:'#ffffff'}});return new Response(svg,{headers:{'Content-Type':'image/svg+xml','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(url.searchParams.has('download')?{'Content-Disposition':'attachment; filename="'+entityId+'-QR.svg"'}:{})}});
+}catch{return new Response('QR code unavailable. Please retry.',{status:503})}}
