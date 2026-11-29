@@ -37,7 +37,13 @@
       "binding": "DB",
       "databaseName": "vasai-realtors-db",
       "databaseId": "25cdc4ff-6238-4a35-bace-a4b8b161ed64",
-      "primaryLocation": "APAC"
+      "primaryLocation": "APAC",
+      "migrationsApplied": [
+        "drizzle/0000_dry_gamora.sql",
+        "drizzle/0001_sour_lifeguard.sql",
+        "drizzle/0002_demonic_rage.sql",
+        "drizzle/0003_verified_business_profile.sql"
+      ]
     },
     "r2": {
       "binding": "BUCKET",
@@ -47,13 +53,13 @@
       "ADMIN_EMAILS",
       "CLIENTSCALE_PUBLIC_SITE_KEY"
     ],
-    "note": "npm run build writes dist/server/wrangler.json with placeholder site-creator-d1 / site-creator-r2 bindings. Patch those to the real D1 ID and R2 bucket before wrangler deploy. No Worker is deployed yet."
+    "note": "vite.config.ts now bakes the real D1/R2 bindings and public CLIENTSCALE_PUBLIC_SITE_KEY into dist/server/wrangler.json. ADMIN_EMAILS is still unset and must be provided as an approved ChatGPT admin email list at deploy time. The old vasairealtors Pages project and custom domain have not been changed."
   },
   "sdk": {
     "scriptUrl": "https://cdn.clientscaleiq.com/v1/sdk.js",
     "publicConfig": "",
     "publicSiteKey": "sk_63381b039c68c824bb4ada36a9158545041db59588d6a53b",
-    "formStrategy": "none — do not attach forms.connect; the enquiry form saves to D1 and relays through /api/landing/leads with the existing lp_ landing-page key. Chat widget reads CLIENTSCALE_PUBLIC_SITE_KEY from the Worker runtime.",
+    "formStrategy": "none \u2014 do not attach forms.connect; the enquiry form saves to D1 and relays through /api/landing/leads with the existing lp_ landing-page key. Chat widget reads CLIENTSCALE_PUBLIC_SITE_KEY from the Worker runtime.",
     "formTarget": "",
     "requiredAllowedOrigins": [
       "https://vasairealtors.clientscaleiq.com",
@@ -68,7 +74,7 @@
         "How do I schedule a site visit?"
       ]
     },
-    "whatsappBubble": "off — site has its own WhatsApp buttons",
+    "whatsappBubble": "off \u2014 site has its own WhatsApp buttons",
     "activationStatus": "SDK chat loader merged in PR #1. Site key is not hardcoded; set CLIENTSCALE_PUBLIC_SITE_KEY on the Worker at deploy time. Domain cutover pending a healthy Worker."
   },
   "source": {
