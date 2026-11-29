@@ -1,0 +1,78 @@
+{
+  "projectSlug": "vasai-realtors",
+  "businessName": "Vasai Realtors",
+  "organizationName": "",
+  "repository": "https://github.com/diasjason/vasai-realtors",
+  "domain": "vasairealtors.clientscaleiq.com",
+  "publicSiteKey": "sk_63381b039c68c824bb4ada36a9158545041db59588d6a53b",
+  "mountTarget": "",
+  "approvalStatus": "approved by Jason 2026-11-29 3:22 PM PT, go live by replacing the old site with this repo",
+  "approval": {
+    "status": "approved",
+    "approvedBy": "Jason",
+    "approvedAt": "2026-11-29 3:22 PM PT",
+    "artifact": "diasjason/vasai-realtors main (vinext Worker with ClientScaleIQ chat SDK and canonical URLs pointing at https://vasairealtors.clientscaleiq.com)",
+    "destination": "https://vasairealtors.clientscaleiq.com",
+    "notes": "Jason approved merging the open PR and making this repo live by replacing the old site. Domain cutover and deletion of the old vasairealtors Pages project are separate steps, only after the new Worker is deployed and healthy."
+  },
+  "csiq": {
+    "orgId": "cmoqvv1c5000004l2aqs9bam6",
+    "landingPageId": "cmrxw0h8b000004jl280c941f",
+    "landingPageKey": "lp_2d8d0cf0ff45a37aff20a16544f76e036d722ebc13223fd5",
+    "siteId": "unknown"
+  },
+  "hosting": {
+    "provider": "cloudflare_workers",
+    "url": "",
+    "customDomain": {
+      "hostname": "vasairealtors.clientscaleiq.com",
+      "status": "Jason approved go-live 2026-11-29 3:22 PM PT. Do not move this hostname off the old vasairealtors Pages project until the new Worker is deployed and healthy.",
+      "cnameTarget": ""
+    }
+  },
+  "cloudflareWorkers": {
+    "accountId": "69bd3c8cd7d5cce1681b2f6dc0d8394d",
+    "workerName": "vasai-realtors",
+    "d1": {
+      "binding": "DB",
+      "databaseName": "vasai-realtors-db",
+      "databaseId": "25cdc4ff-6238-4a35-bace-a4b8b161ed64",
+      "primaryLocation": "APAC"
+    },
+    "r2": {
+      "binding": "BUCKET",
+      "bucketName": "vasai-realtors-bucket"
+    },
+    "runtimeVars": [
+      "ADMIN_EMAILS",
+      "CLIENTSCALE_PUBLIC_SITE_KEY"
+    ],
+    "note": "npm run build writes dist/server/wrangler.json with placeholder site-creator-d1 / site-creator-r2 bindings. Patch those to the real D1 ID and R2 bucket before wrangler deploy. No Worker is deployed yet."
+  },
+  "sdk": {
+    "scriptUrl": "https://cdn.clientscaleiq.com/v1/sdk.js",
+    "publicConfig": "",
+    "publicSiteKey": "sk_63381b039c68c824bb4ada36a9158545041db59588d6a53b",
+    "formStrategy": "none — do not attach forms.connect; the enquiry form saves to D1 and relays through /api/landing/leads with the existing lp_ landing-page key. Chat widget reads CLIENTSCALE_PUBLIC_SITE_KEY from the Worker runtime.",
+    "formTarget": "",
+    "requiredAllowedOrigins": [
+      "https://vasairealtors.clientscaleiq.com",
+      "https://vasai-realtors.clientscaleiq.chatgpt.site"
+    ],
+    "chat": {
+      "enabled": true,
+      "greeting": "Hi! Ask us anything about Vasai Realtors.",
+      "suggestedPrompts": [
+        "What properties do you deal in?",
+        "What are your office hours?",
+        "How do I schedule a site visit?"
+      ]
+    },
+    "whatsappBubble": "off — site has its own WhatsApp buttons",
+    "activationStatus": "SDK chat loader merged in PR #1. Site key is not hardcoded; set CLIENTSCALE_PUBLIC_SITE_KEY on the Worker at deploy time. Domain cutover pending a healthy Worker."
+  },
+  "source": {
+    "chatgptSitesProjectId": "appgprj_6aef9e20abc88191b3a679ecf19e521f",
+    "note": "This is a vinext/ChatGPT Sites Worker app (D1 + R2), not a static Pages export."
+  }
+}
