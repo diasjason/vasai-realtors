@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import { env } from 'cloudflare:workers';
 import { business } from '../lib/business';
 import { defaultSettings } from '../lib/catalog';
 import { absoluteURL, businessId, jsonLD, siteOrigin } from '../lib/seo';
+import ClientScaleChat from '../components/ClientScaleChat';
 import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
@@ -16,5 +18,5 @@ const schema = {
   ],
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en-IN"><body>{children}<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLD(schema) }}/></body></html>;
+  return <html lang="en-IN"><body>{children}<ClientScaleChat siteKey={env.CLIENTSCALE_PUBLIC_SITE_KEY}/><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLD(schema) }}/></body></html>;
 }

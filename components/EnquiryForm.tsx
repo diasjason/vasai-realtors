@@ -104,7 +104,7 @@ export default function EnquiryForm({ context, close, onEvent }: {
       </select></label>
       <label className="full">Additional Requirements<textarea name="notes" rows={6} placeholder="Tell us more about your property requirements..." maxLength={6000}/></label>
     </div>
-    <label className="consent"><input name="consent" type="checkbox" required/><span>I agree to be contacted by Vasai Realtors by phone, WhatsApp or email about this enquiry. <a href="https://vasai-realtors.clientscaleiq.chatgpt.site/privacy">Privacy policy</a></span></label>
+    <label className="consent"><input name="consent" type="checkbox" required/><span>I agree to be contacted by Vasai Realtors by phone, WhatsApp or email about this enquiry. <a href="/privacy">Privacy policy</a></span></label>
     {error && <div className="error" role="alert">{error}</div>}
     <button className="btn gold wide" type="submit" disabled={busy}>{busy ? 'Saving your enquiry…' : 'GET FREE PROPERTY ASSISTANCE'}<ArrowUpRight size={18}/></button>
   </form>;

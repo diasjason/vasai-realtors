@@ -1,6 +1,6 @@
 # Vasai Realtors SEO
 
-Updated 27 November 2026 (Asia/Kolkata). SEO is implemented for https://vasai-realtors.clientscaleiq.chatgpt.site. The separate existing business hostname is unchanged. OpenSEO research and crawl observations are recorded below. Google indexing and actual organic traffic remain unverified.
+Updated 30 November 2026 (Asia/Kolkata). This PR changes canonical, Open Graph, and sitemap URLs to https://vasairealtors.clientscaleiq.com. The ChatGPT Sites URL remains available as the current hosted origin; DNS and Worker routing are separate and are not changed by this PR. OpenSEO research and crawl observations are recorded below. Google indexing and actual organic traffic remain unverified.
 
 ## Page intent
 
@@ -62,7 +62,7 @@ Official profile: https://maps.app.goo.gl/KbFWLrGvZ5gPrCx69
 - Phone: +91 77740 12351. Hours: daily, 9 AM–9 PM IST.
 - Coordinate: 19.3594181, 72.8125437.
 - Place ID: ChIJf1GX44Ov5zsRcq12woWWtxA; CID: 1204596926582271346, returned by OpenSEO's local search.
-- Existing profile website remains https://vasairealtors.clientscaleiq.com/. It has not been changed or redirected.
+- The canonical URL target is https://vasairealtors.clientscaleiq.com. This repository change does not reroute or redirect the existing production hostname.
 - The business schema and visible contact sections now use these verified details. A new /contact page, visible breadcrumbs, six original service guides and service FAQs are implemented.
 - A targeted settings migration updates the confirmed Maps URL and Place ID, preserving unrelated settings and customer data.
 
