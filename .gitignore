@@ -44,7 +44,6 @@ yarn-error.log*
 # OS metadata
 .DS_Store
 .agents/
+# Keep private CSIQ notes out of git; project.json is the public landing-page record.
 .clientscaleiq/private/
 !.env.example
-
-/.clientscaleiq/project.json
